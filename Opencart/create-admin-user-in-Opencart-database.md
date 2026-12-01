@@ -23,28 +23,23 @@ Run an SQL query to create the user. Adjust `[PREFIX]`, username, password, and 
 
 #### **For OpenCart 2.x & 3.x (SHA1 Hashing)**:
 ```sql
-INSERT INTO `[PREFIX]user` (
-  `user_group_id`, 
-  `username`, 
-  `password`, 
-  `salt`, 
-  `firstname`, 
-  `lastname`, 
-  `email`, 
-  `status`, 
-  `date_added`
-) 
-SELECT 
-  1, 
-  'new_admin', 
-  SHA1(CONCAT(SHA1(salt), SHA1('YourStrongPassword'))), 
-  salt, 
-  'Admin', 
-  'User', 
-  'admin@example.com', 
-  1, 
-  NOW()
-FROM (SELECT SUBSTRING(MD5(RAND()) FROM 1 FOR 9) AS salt) AS s;
+SET @salt = SUBSTRING(MD5(RAND()), 1, 9);
+
+INSERT INTO `[PREFIX]user`
+  (`user_group_id`, `username`, `password`, `salt`, `firstname`, `lastname`, `email`, `image`, `code`, `ip`, `status`, `date_added`)
+VALUES
+  (1,
+   'new_admin',
+   SHA1(CONCAT(@salt, SHA1(CONCAT(@salt, SHA1('YourStrongPassword'))))),
+   @salt,
+   'Admin',
+   'User',
+   'admin@example.com',
+   '',
+   '',
+   '',
+   1,
+   NOW());
 ```
 - Replace `[PREFIX]` with your actual table prefix (e.g., `oc_`).
 - Change `'new_admin'`, `'YourStrongPassword'`, `'Admin'`, `'User'`, and `'admin@example.com'`.
