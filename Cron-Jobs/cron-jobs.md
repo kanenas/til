@@ -14,6 +14,9 @@ This cron job runs **every day** at **04:10 am**.
 This cron job runs **every hour** at **19 min**.  
 `19	*	*	*	*	wget -O /home/USERNAME/public_html/myXMLfeed.xml 'https://www.example.com/index.php?route=extension/feed/custom&template=myXMLfeed.xml'`
 
+# SEO Mega KIT PLUS - How to set the schedule CRON JOB ?
+*/10	*	*	*	*	wget -q -O - "https://www.example.com/index.php?route=extension/module/smp_cron&code=88d60"
+
 # LiteSpeedCache for OpenCart
 https://github.com/litespeedtech/lscache-opencart
 ### Cli Command for Rebuild All Cache
