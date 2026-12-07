@@ -18,6 +18,10 @@
             }
         }
 ```
+
+### SEO Mega Kit Plus > Sitemap fix
+https://github.com/kanenas/opencart-ocmod-smk-sitemap-fix
+
 ### Banners
 `/system/_seo_mega_pack_seo_image.ocmod.xml`  
 **Lines**: 28-37 (comment)
